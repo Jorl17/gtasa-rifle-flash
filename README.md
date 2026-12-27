@@ -1,39 +1,46 @@
 # Rifle Flash
 
-Gives the muzzle flash of the country rifle its texture again.
+Repairs the muzzle flash of the country rifle when you use [RoSA Project Evolved](https://www.patreon.com/jessica_natalia). The rifle of that mod has a flash without its picture, and this small part adds the picture from the original game.
 
-A script that builds a mod folder for GTA San Andreas. It is part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game. That repository lists all the parts.
+This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
 ## What you need
 
-- GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
-- [Mod Loader](https://github.com/thelink2012/modloader) and an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
-- [RoSA Project Evolved](https://www.patreon.com/jessica_natalia), December 2026, whose rifle has the problem.
-- Your own copy of the game: the script takes the texture from `models/gta3.img`. It belongs to Rockstar Games and is not in this repository.
+- GTA San Andreas **1.0 US** (`gta_sa.exe`). If you have the Steam or the Rockstar version, downgrade it to 1.0 US first.
+- [Mod Loader](https://github.com/thelink2012/modloader).
+- [RoSA Project Evolved](https://www.patreon.com/jessica_natalia), December 2026.
+- Python 3. A script takes the picture from your own copy of the game. It belongs to Rockstar Games, so it is not in this repository.
 
 ## Install
 
-1. Install everything under "What you need".
-2. Run `build.py` as described under "Build". It writes a mod folder.
-3. Put that folder into `modloader`.
-4. Start the game. To remove it, delete the folder again.
+1. Install everything under "What you need", and download this repository.
+2. Run this command in the folder of this repository:
 
-I install my own setup with [App Recipes](https://github.com/Jorl17/app-recipes), my personal tool that puts a whole modded game together from a recipe. You do not need it for this add-on.
+       python -I build.py <game folder> out
+
+3. Close the game and copy the folder `App Recipes Rifle Flash` from `out` into `modloader`.
+4. Start the game and shoot with the country rifle.
+
+To remove it, delete the folder in `modloader`. Saves do not depend on it.
+
+I normally install my whole game with [App Recipes](https://github.com/Jorl17/app-recipes), my personal installer. You do not need it here.
 
 ## How it works
 
-Build the mod folder of App Recipes Rifle Flash.
+**The problem.** The rifle model of RoSA (`cuntgun`) has a part for the flash that uses the texture `muzzle_texture4`. The texture archive of RoSA for this rifle does not contain it.
 
-    python -I build.py <game folder> <output folder>
+**The fix.** We write a new texture archive with only this texture, copied from `models/gta3.img` of the game, and make it the parent of the archive of the rifle. The game looks for a texture in the archive of the model first and then in its parent. So if a later version of RoSA contains the texture, that one is used, and you can remove this part.
 
-We take muzzle_texture4 from cuntgun.txd in models/gta3.img of the game, which no mod changes.
+An archive can have only one parent. When another mod also sets a parent for `cuntgun`, one of the two is lost.
 
-## Build
+The new folder contains `models/gta3.img/ar_rifleflash.txd` with the texture, `data/maps/ar_rifleflash.ide` with the line for the parent, and `ar_rifleflash.txt`, with which Mod Loader loads that line.
 
-See the comment at the top of `build.py`.
+## Tests
 
-Tests: `test_rifle_flash.py`. The comment at the top of each one says how to run it.
+The test looks for every texture of the rifle in the same way as the game, first without this part and then with it. It needs the game with RoSA installed. Run it before you copy the folder into `modloader`, because it also checks that the texture is missing without it:
+
+    python -I test_rifle_flash.py <game folder> "out/App Recipes Rifle Flash"
 
 ## Licence
 
-GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods to their authors. This project has no connection to them.
+GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods belong to their authors. This project has no connection to them.
