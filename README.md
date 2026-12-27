@@ -9,7 +9,7 @@ This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl1
 - GTA San Andreas **1.0 US** (`gta_sa.exe`). If you have the Steam or the Rockstar version, downgrade it to 1.0 US first.
 - [Mod Loader](https://github.com/thelink2012/modloader).
 - [RoSA Project Evolved](https://www.patreon.com/jessica_natalia), December 2026.
-- Python 3. A script takes the picture from your own copy of the game. It belongs to Rockstar Games, so it is not in this repository.
+- [Python 3](https://www.python.org). A script takes the picture from your own copy of the game. It belongs to Rockstar Games, so it is not in this repository.
 
 ## Install
 
@@ -27,17 +27,17 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 ## How it works
 
-**The problem.** The rifle model of RoSA (`cuntgun`) has a part for the flash that uses the texture `muzzle_texture4`. The texture archive of RoSA for this rifle does not contain it.
+**The problem.** The rifle model of [RoSA](https://www.patreon.com/jessica_natalia) (`cuntgun`) has a part for the flash that uses the texture `muzzle_texture4`. The texture archive of [RoSA](https://www.patreon.com/jessica_natalia) for this rifle does not contain it.
 
-**The fix.** We write a new texture archive with only this texture, copied from `models/gta3.img` of the game, and make it the parent of the archive of the rifle. The game looks for a texture in the archive of the model first and then in its parent. So if a later version of RoSA contains the texture, that one is used, and you can remove this part.
+**The fix.** We write a new texture archive with only this texture, copied from `models/gta3.img` of the game, and make it the parent of the archive of the rifle. The game looks for a texture in the archive of the model first and then in its parent. So if a later version of [RoSA](https://www.patreon.com/jessica_natalia) contains the texture, that one is used, and you can remove this part.
 
 An archive can have only one parent. When another mod also sets a parent for `cuntgun`, one of the two is lost.
 
-The new folder contains `models/gta3.img/ar_rifleflash.txd` with the texture, `data/maps/ar_rifleflash.ide` with the line for the parent, and `ar_rifleflash.txt`, with which Mod Loader loads that line.
+The new folder contains `models/gta3.img/ar_rifleflash.txd` with the texture, `data/maps/ar_rifleflash.ide` with the line for the parent, and `ar_rifleflash.txt`, with which [Mod Loader](https://github.com/thelink2012/modloader) loads that line.
 
 ## Tests
 
-The test looks for every texture of the rifle in the same way as the game, first without this part and then with it. It needs the game with RoSA installed. Run it before you copy the folder into `modloader`, because it also checks that the texture is missing without it:
+The test looks for every texture of the rifle in the same way as the game, first without this part and then with it. It needs the game with [RoSA](https://www.patreon.com/jessica_natalia) installed. Run it before you copy the folder into `modloader`, because it also checks that the texture is missing without it:
 
     python -I test_rifle_flash.py <game folder> "out/App Recipes Rifle Flash"
 
