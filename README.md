@@ -7,8 +7,8 @@ A script that builds a mod folder for GTA San Andreas. It is part of [my custom 
 ## What you need
 
 - GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
-- [Mod Loader](https://github.com/thelink2012/modloader) and an ASI loader.
-- RoSA Project Evolved, December 2026 ([Patreon](https://www.patreon.com/jessica_natalia)), whose rifle has the problem.
+- [Mod Loader](https://github.com/thelink2012/modloader) and an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
+- [RoSA Project Evolved](https://www.patreon.com/jessica_natalia), December 2026, whose rifle has the problem.
 - Your own copy of the game: the script takes the texture from `models/gta3.img`. It belongs to Rockstar Games and is not in this repository.
 
 ## Install
