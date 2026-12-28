@@ -1,6 +1,6 @@
 # Rifle Flash
 
-Repairs the muzzle flash of the country rifle when you use [RoSA Project Evolved](https://www.patreon.com/jessica_natalia). The rifle of that mod has a flash without its picture, and this small part adds the picture from the original game.
+Repairs the muzzle flash of the country rifle when you use [RoSA Project Evolved](https://www.patreon.com/jessica_natalia). The picture for the flash is missing in that mod, and this small part adds the picture from the original game.
 
 This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
@@ -29,7 +29,7 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 **The problem.** The rifle model of [RoSA](https://www.patreon.com/jessica_natalia) (`cuntgun`) has a part for the flash that uses the texture `muzzle_texture4`. The texture archive of [RoSA](https://www.patreon.com/jessica_natalia) for this rifle does not contain it.
 
-**The fix.** We write a new texture archive with only this texture, copied from `models/gta3.img` of the game, and make it the parent of the archive of the rifle. The game looks for a texture in the archive of the model first and then in its parent. So if a later version of [RoSA](https://www.patreon.com/jessica_natalia) contains the texture, that one is used, and you can remove this part.
+**The fix.** We write a new texture archive with only this texture, copied from `models/gta3.img` of the game, and make it the parent of the archive of the rifle. A texture is looked up in the archive of the model first, and then in the parent of that archive. So if a later version of [RoSA](https://www.patreon.com/jessica_natalia) contains the texture, that one is used, and you can remove this part.
 
 An archive can have only one parent. When another mod also sets a parent for `cuntgun`, one of the two is lost.
 
